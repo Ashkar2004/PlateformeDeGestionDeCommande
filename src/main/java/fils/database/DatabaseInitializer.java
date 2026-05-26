@@ -43,8 +43,8 @@ public final class DatabaseInitializer {
                     title_fr TEXT NOT NULL,
                     title_ro TEXT NOT NULL,
                     description TEXT NOT NULL,
-                    status TEXT NOT NULL DEFAULT 'OPEN'
-                        CHECK(status IN ('OPEN', 'ASSIGNED', 'CLOSED')),
+                    status TEXT NOT NULL DEFAULT 'PENDING'
+                        CHECK(status IN ('PENDING', 'OPEN', 'ASSIGNED', 'CLOSED', 'REJECTED')),
                     assigned_student_id INTEGER,
                     FOREIGN KEY (professor_id) REFERENCES users(id),
                     FOREIGN KEY (assigned_student_id) REFERENCES users(id)

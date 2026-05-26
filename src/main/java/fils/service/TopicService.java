@@ -9,32 +9,48 @@ public class TopicService {
 
     private final TopicRepository repo = new TopicRepository();
 
-    public void createTopic(Topic topic) {
+    public int createTopic(Topic topic) {
         if (topic == null) {
             throw new IllegalArgumentException("Sujet invalide.");
         }
 
         if (topic.getTitleEn() == null || topic.getTitleEn().isBlank()) {
-            throw new IllegalArgumentException("Le titre en anglais est obligatoire.");
+            throw new IllegalArgumentException("Le titre EN est obligatoire.");
         }
 
         if (topic.getTitleFr() == null || topic.getTitleFr().isBlank()) {
-            throw new IllegalArgumentException("Le titre en français est obligatoire.");
+            throw new IllegalArgumentException("Le titre FR est obligatoire.");
         }
 
         if (topic.getTitleRo() == null || topic.getTitleRo().isBlank()) {
-            throw new IllegalArgumentException("Le titre en roumain est obligatoire.");
+            throw new IllegalArgumentException("Le titre RO est obligatoire.");
         }
 
         if (topic.getDescription() == null || topic.getDescription().isBlank()) {
             throw new IllegalArgumentException("La description est obligatoire.");
         }
 
-        repo.save(topic);
+        return repo.save(topic);
     }
 
     public List<Topic> getAllTopics() {
         return repo.findAll();
+    }
+
+    public List<Topic> getOpenTopics() {
+        return repo.findOpenTopics();
+    }
+
+    public List<Topic> getPendingTopics() {
+        return repo.findPendingTopics();
+    }
+
+    public void approveTopic(int topicId) {
+        repo.approveTopic(topicId);
+    }
+
+    public void rejectTopic(int topicId) {
+        repo.rejectTopic(topicId);
     }
 
     public void assignStudent(int topicId, int studentId) {

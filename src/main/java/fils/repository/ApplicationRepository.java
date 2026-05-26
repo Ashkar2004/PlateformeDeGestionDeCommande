@@ -38,17 +38,21 @@ public class ApplicationRepository {
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, topicId);
-            ResultSet rs = ps.executeQuery();
 
-            while (rs.next()) {
-                Application a = new Application();
-                a.setId(rs.getInt("id"));
-                a.setStatus(rs.getString("status"));
-                list.add(a);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Application a = new Application();
+                    a.setId(rs.getInt("id"));
+                    a.setStudentId(rs.getInt("student_id"));
+                    a.setTopicId(rs.getInt("topic_id"));
+                    a.setStatus(rs.getString("status"));
+
+                    list.add(a);
+                }
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Erreur lors du chargement des candidatures.", e);
         }
 
         return list;

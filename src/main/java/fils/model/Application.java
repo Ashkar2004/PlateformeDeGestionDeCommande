@@ -43,7 +43,6 @@ public class Application {
     public void setTopicId(int topicId) {
         this.topicId = topicId;
     }
-
     public void setStatus(String status) {
         this.status = status;
     }

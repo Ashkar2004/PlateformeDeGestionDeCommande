@@ -20,7 +20,7 @@ public class Topic {
         this.titleFr = titleFr;
         this.titleRo = titleRo;
         this.description = description;
-        this.status = "OPEN";
+        this.status = "PENDING";
     }
 
     public int getId() {
